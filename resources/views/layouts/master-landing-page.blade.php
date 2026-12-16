@@ -51,10 +51,13 @@
                                 <li class="nav-item"><a class="nav-link px-3" href="#"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-ui-home"></i> Beranda</a></li>
+                                <li class="nav-item"><a class="nav-link px-3" href="#news"
+                                        style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
+                                        <i class="icofont icofont-newspaper"></i> Berita</a></li>
                                 <li class="nav-item">
                                     <div class=" dropup dropdown-basic">
                                         <div class="dropup dropdown">
-                                            <a class="nav-link px-3" href="#"
+                                            <a class="nav-link px-3" href="#about-us"
                                                 style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                                 <i class="icofont icofont-ui-user"></i> Tentang</a>
                                             <div class="dropup-content dropdown-content">
@@ -73,8 +76,8 @@
                                                 <i class="icofont icofont-trophy"></i>
                                                 Akreditasi</a>
                                             <div class="dropup-content dropdown-content">
+                                                <a href="#results">Hasil Akreditasi</a>
                                                 <a href="#instruments">SPMI</a>
-                                                <a href="#results">Hasil</a>
                                                 <a href="{{ route('target-renstra') }}#results">Target Renstra</a>
                                                 <a href="{{ route('rencana-pengembangan') }}">Rencana
                                                     Pengembangan</a>
@@ -85,9 +88,6 @@
                                 <li class="nav-item"><a class="nav-link px-3" href="#survey"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-paperclip"></i> Survei</a></li>
-                                <li class="nav-item"><a class="nav-link px-3" href="#news"
-                                        style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
-                                        <i class="icofont icofont-newspaper"></i> Berita</a></li>
                                 <li class="nav-item"><a class="nav-link px-3" href="#publication"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-archive"></i> Publikasi</a></li>

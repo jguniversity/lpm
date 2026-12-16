@@ -19,6 +19,12 @@
         margin-left: 20px;
     }
 
+    @media only screen and (max-width: 991px) {
+        .cuba-demo-section .gallery_content p, .cuba-demo-section .Cuba-demo-content p {
+            width: 100% !important;
+        }
+    }
+
 </style>
 @endsection
 @section('content')
@@ -49,6 +55,8 @@
                             <h2 class="txt-secondary wow fadeIn">Quality Assurance & Control</h2>
                             <p class="mt-3 wow fadeIn">Jakarta Global University
                             </p>
+                                <a class="btn mrl5 btn-pill btn-danger mb-2 default-view" href="#about-us">Tentang LPM</a>
+                                <a class="btn mrl5 btn-pill btn-outline-danger mb-2 default-view" href="#results">Lihat Akreditasi</a>
                         </div>
                     </div>
                 </div>
@@ -62,6 +70,85 @@
         <!-- BATAS AKHIR HALAMAN HOME PALING ATAS -->
     </div>
 </div>
+
+<section class="section-space cuba-demo-section components-section" id="news">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 wow pulse">
+                <div class="cuba-demo-content">
+                    <div class="couting text-secondary">
+                        <h2>Berita</h2>
+                    </div>
+                </div>
+                <div class="card-body new-update pt-0">
+
+                    <div class="container-fluid">
+                        <div class="row justify-content-center">
+                            @forelse($posts as $post)
+                            <div class="col-md-6 col-xxl-3 box-col-6">
+                                <div class="card">
+                                    <div class="blog-box blog-grid text-center">
+
+                                        <a href="{{ route('news.show', $post->slug) }}">
+                                            @php
+                                                $thumbnail = $post->thumbnail
+                                                    ? asset('storage/' . $post->thumbnail)
+                                                    : null;
+
+                                                if (!$thumbnail && !empty($post->content)) {
+                                                    preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $post->content, $matches);
+
+                                                    if (!empty($matches[1])) {
+                                                        $thumbnail = $matches[1];
+                                                    }
+                                                }
+
+                                                $thumbnail = $thumbnail ?: asset('assets/images/landing/screen2.jpg');
+                                            @endphp
+                                            <img class="img-fluid top-radius-blog"
+                                            src="{{ $thumbnail }}"
+                                            alt="{{ $post->title }}"
+                                            loading="lazy"
+                                            style="width: 100%; height: 200px; object-fit: cover;">
+                                        </a>
+
+                                        <div class="blog-details-main">
+                                            <ul class="blog-social my-1">
+                                                <li>
+                                                    <i class="fa fa-calendar"></i>
+                                                    {{ $post->published_at->format('d F Y') }}
+                                                </li>
+                                            </ul>
+
+                                            <hr class="m-0">
+
+                                            <a href="{{ route('news.show', $post->slug) }}">
+                                                <h5 class="blog-bottom-details text-secondary">
+                                                    {{ $post->title }}
+                                                </h5>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            @empty
+                            <div class="col-12 text-center">
+                                <p class="text-muted">Belum ada berita yang dipublikasikan.</p>
+                            </div>
+                            @endforelse
+                        </div>
+
+                        <a class="btn mrl5 btn-pill btn-outline-secondary default-view mt-3"
+                            href="{{ route('news.index') }}">
+                            Lihat Semua Berita
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 <!-- ABOUT US -->
 <section class="section-space cuba-demo-section layout" id="about-us">
     <div class="container">
@@ -113,7 +200,7 @@
     </div>
 </section>
 
-<section class="section-space bg-Widget pb-0 bg-primary pb-5" id="vision-and-mission">
+<section class="section-space cuba-demo-section components-section pb-0 pb-5" id="vision-and-mission">
     <div class="container">
         <div class="row">
             <div class="col-sm-12 wow pulse">
@@ -199,29 +286,6 @@
     </div>
 </section>
 
-<section class="footer-bg" id="instruments">
-    <div class="container">
-        <div class="landing-center ptb50">
-            <div class="title">
-                <h2>Sistem Penjaminan Mutu Internal</h2>
-                <h3>(SPMI)</h3>
-            </div>
-            <div class="footer-content">
-                <h6>Bagi Perguruan Tinggi/Ketua Program Studi yang ingin mengunduh<br>Sistem Penjaminan Mutu
-                    Internal (SPMI)<br>Jakarta Global University</h6>
-                <h6>silahkan klik tautan berikut :</h6>
-                @foreach($LINKINSTRUMENT as $index => $i)
-
-                <a class="btn mrl5 btn-pill btn-outline-secondary mb-2 default-view" target="_blank"
-                    href="{{ $i->content }}">{{ $i->title }}</a>
-
-
-                @endforeach
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="section-space cuba-demo-section components-section" id="results">
     <div class="container">
         <div class="row">
@@ -259,7 +323,30 @@
     </div>
 </section>
 
-<section class="section-space cuba-demo-section components-section bg-light" id="survey">
+<section class="footer-bg" id="instruments">
+    <div class="container">
+        <div class="landing-center ptb50">
+            <div class="title">
+                <h2>Sistem Penjaminan Mutu Internal</h2>
+                <h3>(SPMI)</h3>
+            </div>
+            <div class="footer-content">
+                <h6>Bagi Perguruan Tinggi/Ketua Program Studi yang ingin mengunduh<br>Sistem Penjaminan Mutu
+                    Internal (SPMI)<br>Jakarta Global University</h6>
+                <h6>silahkan klik tautan berikut :</h6>
+                @foreach($LINKINSTRUMENT as $index => $i)
+
+                <a class="btn mrl5 btn-pill btn-outline-secondary mb-2 default-view" target="_blank"
+                    href="{{ $i->content }}">{{ $i->title }}</a>
+
+
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space cuba-demo-section components-section " id="survey">
     <div class="container">
         <div class="row">
             <div class="col-sm-12 wow pulse">
@@ -286,85 +373,6 @@
                     <a class="btn mrl5 btn-lg btn-primary default-view mt-3" target="_blank"
                         href="{{ $LINKSURVEY->content }}">{{ $LINKSURVEY->title }}</a>
                     @endif
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-space cuba-demo-section components-section bg-dark" id="news">
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-12 wow pulse">
-                <div class="cuba-demo-content">
-                    <div class="couting text-secondary">
-                        <h2>Berita</h2>
-                    </div>
-                </div>
-                <div class="card-body new-update pt-0">
-
-                    <div class="container-fluid">
-                        <div class="row justify-content-center">
-                            @forelse($posts as $post)
-                            <div class="col-md-6 col-xxl-3 box-col-6">
-                                <div class="card">
-                                    <div class="blog-box blog-grid text-center">
-
-                                        <a href="{{ route('news.show', $post->slug) }}">
-                                            @php
-                                                $thumbnail = $post->thumbnail
-                                                    ? asset('storage/' . $post->thumbnail)
-                                                    : null;
-
-                                                if (!$thumbnail && !empty($post->content)) {
-                                                    preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $post->content, $matches);
-
-                                                    if (!empty($matches[1])) {
-                                                        $thumbnail = $matches[1];
-                                                    }
-                                                }
-
-                                                $thumbnail = $thumbnail ?: asset('assets/images/landing/screen2.jpg');
-                                            @endphp
-                                            <img class="img-fluid top-radius-blog"
-                                            src="{{ $thumbnail }}"
-                                            alt="{{ $post->title }}"
-                                            loading="lazy"
-                                            style="width: 100%; height: 200px; object-fit: cover;">
-                                        </a>
-
-                                        <div class="blog-details-main">
-                                            <ul class="blog-social my-1">
-                                                <li>
-                                                    <i class="fa fa-calendar"></i>
-                                                    {{ $post->published_at->format('d F Y') }}
-                                                </li>
-                                            </ul>
-
-                                            <hr class="m-0">
-
-                                            <a href="{{ route('news.show', $post->slug) }}">
-                                                <h5 class="blog-bottom-details text-secondary">
-                                                    {{ $post->title }}
-                                                </h5>
-                                            </a>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            @empty
-                            <div class="col-12 text-center">
-                                <p class="text-muted">Belum ada berita yang dipublikasikan.</p>
-                            </div>
-                            @endforelse
-                        </div>
-
-                        <a class="btn mrl5 btn-pill btn-outline-secondary default-view mt-3"
-                            href="{{ route('news.index') }}">
-                            Lihat Semua Berita
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>

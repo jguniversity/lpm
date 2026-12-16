@@ -16,6 +16,9 @@
                                 <li class="nav-item"><a class="nav-link px-3" href="{{ route('index') }}#"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-ui-home"></i> Beranda</a></li>
+                                <li class="nav-item"><a class="nav-link px-3" href="{{ route('index') }}#news"
+                                        style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
+                                        <i class="icofont icofont-newspaper"></i> Berita</a></li>
                                 <li class="nav-item">
                                     <div class=" dropup dropdown-basic">
                                         <div class="dropup dropdown">
@@ -38,8 +41,8 @@
                                                 <i class="icofont icofont-trophy"></i>
                                                 Akreditasi</a>
                                             <div class="dropup-content dropdown-content">
+                                                <a href="{{ route('index') }}#results">Hasil Akreditasi</a>
                                                 <a href="{{ route('index') }}#instruments">SPMI</a>
-                                                <a href="{{ route('index') }}#results">Hasil</a>
                                                 <a href="{{ route('target-renstra') }}#results">Target Renstra</a>
                                                 <a href="{{ route('rencana-pengembangan') }}">Rencana
                                                     Pengembangan</a>
@@ -50,9 +53,6 @@
                                 <li class="nav-item"><a class="nav-link px-3" href="{{ route('index') }}#survey"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-paperclip"></i> Survei</a></li>
-                                <li class="nav-item"><a class="nav-link px-3" href="{{ route('index') }}#news"
-                                        style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
-                                        <i class="icofont icofont-newspaper"></i> Berita</a></li>
                                 <li class="nav-item"><a class="nav-link px-3" href="{{ route('index') }}#publication"
                                         style="text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;">
                                         <i class="icofont icofont-archive"></i> Publikasi</a></li>
